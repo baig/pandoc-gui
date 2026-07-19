@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pandoc GUI</title>
+    <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-brand">
+                <div class="logo">P</div>
+                <div class="brand-text">
+                    <h1>Pandoc GUI</h1>
+                    <span>Universal Document Converter</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="btn-settings" class="icon-btn" title="Settings">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                    </svg>
+                </button>
+                <button id="btn-help" class="icon-btn" title="Help">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                        <line x1="12" y1="17" x2="12.01" y2="17"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Pandoc Status Banner -->
+        <div id="pandoc-status" class="status-banner">
+            <div class="status-indicator">
+                <span class="status-dot"></span>
+                <span class="status-text">Checking Pandoc...</span>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left Panel: Conversion -->
+            <div class="panel conversion-panel">
+                <div class="panel-header">
+                    <h2>Convert Document</h2>
+                </div>
+
+                <!-- Input Section -->
+                <div class="section">
+                    <label class="section-label">Input File</label>
+                    <div class="file-input-wrapper" id="drop-zone">
+                        <input type="text" id="input-path" placeholder="Drop file here or click browse..." readonly>
+                        <button id="btn-browse-input" class="btn-secondary">Browse</button>
+                    </div>
+                    <div class="file-info" id="input-info" style="display:none;">
+                        <span class="file-name"></span>
+                        <span class="file-size"></span>
+                    </div>
+                </div>
+
+                <!-- Format Selection -->
+                <div class="section formats-section">
+                    <div class="format-group">
+                        <label class="section-label">From Format</label>
+                        <select id="input-format">
+                            <option value="auto">Auto-detect</option>
+                            <optgroup label="Markup">
+                                <option value="markdown">Markdown</option>
+                                <option value="commonmark">CommonMark</option>
+                                <option value="gfm">GitHub Flavored Markdown</option>
+                                <option value="commonmark_x">CommonMark X</option>
+                            </optgroup>
+                            <optgroup label="Web">
+                                <option value="html">HTML</option>
+                                <option value="html5">HTML5</option>
+                            </optgroup>
+                            <optgroup label="Document">
+                                <option value="docx">Microsoft Word (.docx)</option>
+                                <option value="odt">OpenDocument Text</option>
+                                <option value="rtf">Rich Text Format</option>
+                                <option value="epub">EPUB</option>
+                                <option value="epub3">EPUB v3</option>
+                                <option value="txt">Plain Text</option>
+                            </optgroup>
+                            <optgroup label="Typesetting">
+                                <option value="latex">LaTeX</option>
+                                <option value="context">ConTeXt</option>
+                                <option value="texinfo">Texinfo</option>
+                            </optgroup>
+                            <optgroup label="Other">
+                                <option value="asciidoc">AsciiDoc</option>
+                                <option value="rst">reStructuredText</option>
+                                <option value="org">Org Mode</option>
+                                <option value="json">JSON</option>
+                                <option value="ipynb">Jupyter Notebook</option>
+                                <option value="mediawiki">MediaWiki</option>
+                                <option value="textile">Textile</option>
+                                <option value="csv">CSV</option>
+                                <option value="tsv">TSV</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <div class="format-arrow">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"/>
+                            <polyline points="12 5 19 12 12 19"/>
+                        </svg>
+                    </div>
+
+                    <div class="format-group">
+                        <label class="section-label">To Format</label>
+                        <select id="output-format">
+                            <optgroup label="Document">
+                                <option value="docx" selected>Microsoft Word (.docx)</option>
+                                <option value="odt">OpenDocument Text</option>
+                                <option value="rtf">Rich Text Format</option>
+                                <option value="epub">EPUB</option>
+                                <option value="epub3">EPUB v3</option>
+                                <option value="txt">Plain Text</option>
+                            </optgroup>
+                            <optgroup label="Web">
+                                <option value="html">HTML</option>
+                                <option value="html5">HTML5</option>
+                            </optgroup>
+                            <optgroup label="PDF">
+                                <option value="pdf">PDF</option>
+                            </optgroup>
+                            <optgroup label="Typesetting">
+                                <option value="latex">LaTeX</option>
+                                <option value="context">ConTeXt</option>
+                                <option value="texinfo">Texinfo</option>
+                                <option value="man">Groff man</option>
+                                <option value="ms">Groff ms</option>
+                            </optgroup>
+                            <optgroup label="Markup">
+                                <option value="markdown">Markdown</option>
+                                <option value="gfm">GitHub Flavored Markdown</option>
+                            </optgroup>
+                            <optgroup label="Slides">
+                                <option value="beamer">LaTeX Beamer</option>
+                                <option value="revealjs">reveal.js</option>
+                                <option value="s5">S5</option>
+                                <option value="slidy">Slidy</option>
+                            </optgroup>
+                            <optgroup label="Other">
+                                <option value="asciidoc">AsciiDoc</option>
+                                <option value="rst">reStructuredText</option>
+                                <option value="org">Org Mode</option>
+                                <option value="json">JSON</option>
+                                <option value="jats">JATS XML</option>
+                                <option value="tei">TEI Simple</option>
+                                <option value="mediawiki">MediaWiki</option>
+                                <option value="textile">Textile</option>
+                                <option value="csv">CSV</option>
+                                <option value="tsv">TSV</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Output Section -->
+                <div class="section">
+                    <label class="section-label">Output Location</label>
+                    <div class="file-input-wrapper">
+                        <input type="text" id="output-path" placeholder="Select output location..." readonly>
+                        <button id="btn-browse-output" class="btn-secondary">Browse</button>
+                    </div>
+                </div>
+
+                <!-- Options -->
+                <div class="section options-section">
+                    <label class="section-label">Options</label>
+                    <div class="options-grid">
+                        <label class="checkbox-card">
+                            <input type="checkbox" id="opt-standalone" checked>
+                            <span class="check-icon">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                    <polyline points="20 6 9 17 4 12"/>
+                                </svg>
+                            </span>
+                            <span class="checkbox-text">
+                                <strong>Standalone</strong>
+                                <small>Self-contained output</small>
+                            </span>
+                        </label>
+                        <label class="checkbox-card">
+                            <input type="checkbox" id="opt-toc">
+                            <span class="check-icon">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                    <polyline points="20 6 9 17 4 12"/>
+                                </svg>
+                            </span>
+                            <span class="checkbox-text">
+                                <strong>Table of Contents</strong>
+                                <small>Include TOC</small>
+                            </span>
+                        </label>
+                        <label class="checkbox-card">
+                            <input type="checkbox" id="opt-number">
+                            <span class="check-icon">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                    <polyline points="20 6 9 17 4 12"/>
+                                </svg>
+                            </span>
+                            <span class="checkbox-text">
+                                <strong>Number Sections</strong>
+                                <small>Auto-number headings</small>
+                            </span>
+                        </label>
+                        <label class="checkbox-card">
+                            <input type="checkbox" id="opt-citeproc">
+                            <span class="check-icon">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                    <polyline points="20 6 9 17 4 12"/>
+                                </svg>
+                            </span>
+                            <span class="checkbox-text">
+                                <strong>Citeproc</strong>
+                                <small>Process citations</small>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Advanced Options Toggle -->
+                <div class="section">
+                    <button id="btn-advanced-toggle" class="toggle-btn">
+                        <svg class="toggle-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"/>
+                        </svg>
+                        Advanced Options
+                    </button>
+                    <div id="advanced-options" class="advanced-panel" style="display:none;">
+                        <div class="advanced-grid">
+                            <div class="input-group">
+                                <label>Bibliography</label>
+                                <div class="file-input-small">
+                                    <input type="text" id="bib-path" placeholder=".bib or .json file..." readonly>
+                                    <button id="btn-browse-bib" class="btn-small">...</button>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label>CSL Style</label>
+                                <div class="file-input-small">
+                                    <input type="text" id="csl-path" placeholder=".csl file..." readonly>
+                                    <button id="btn-browse-csl" class="btn-small">...</button>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label>Template</label>
+                                <div class="file-input-small">
+                                    <input type="text" id="template-path" placeholder="Custom template..." readonly>
+                                    <button id="btn-browse-template" class="btn-small">...</button>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label>CSS</label>
+                                <div class="file-input-small">
+                                    <input type="text" id="css-path" placeholder="Custom CSS..." readonly>
+                                    <button id="btn-browse-css" class="btn-small">...</button>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label>Reference Doc</label>
+                                <div class="file-input-small">
+                                    <input type="text" id="refdoc-path" placeholder="Reference document..." readonly>
+                                    <button id="btn-browse-refdoc" class="btn-small">...</button>
+                                </div>
+                            </div>
+                            <div class="input-group full-width">
+                                <label>Extra Arguments</label>
+                                <input type="text" id="extra-args" placeholder="--filter pandoc-crossref --lua-filter=...">
+                            </div>
+                        </div>
+                        <div class="metadata-section">
+                            <label>Metadata</label>
+                            <div id="metadata-list">
+                                <div class="metadata-row">
+                                    <input type="text" placeholder="Key" class="meta-key">
+                                    <input type="text" placeholder="Value" class="meta-value">
+                                    <button class="btn-remove-meta">×</button>
+                                </div>
+                            </div>
+                            <button id="btn-add-meta" class="btn-text">+ Add metadata field</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Convert Button -->
+                <button id="btn-convert" class="btn-convert" disabled>
+                    <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="23 4 23 10 17 10"/>
+                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                    </svg>
+                    Convert Document
+                </button>
+            </div>
+
+            <!-- Right Panel: Preview & History -->
+            <div class="panel side-panel">
+                <!-- Preview Tab -->
+                <div class="tab-group">
+                    <button class="tab-btn active" data-tab="preview">Preview</button>
+                    <button class="tab-btn" data-tab="history">History</button>
+                    <button class="tab-btn" data-tab="formats">Formats</button>
+                </div>
+
+                <div id="tab-preview" class="tab-content active">
+                    <div class="preview-area" id="preview-container">
+                        <div class="preview-placeholder">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                                <line x1="16" y1="13" x2="8" y2="13"/>
+                                <line x1="16" y1="17" x2="8" y2="17"/>
+                                <polyline points="10 9 9 9 8 9"/>
+                            </svg>
+                            <p>Select a document to preview</p>
+                            <button id="btn-preview" class="btn-text" disabled>Generate Preview</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-history" class="tab-content">
+                    <div class="history-list" id="history-list">
+                        <div class="history-empty">
+                            <p>No conversions yet</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-formats" class="tab-content">
+                    <div class="formats-list" id="formats-list">
+                        <div class="formats-loading">Loading formats...</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Progress Overlay -->
+        <div id="progress-overlay" class="progress-overlay" style="display:none;">
+            <div class="progress-card">
+                <div class="progress-spinner"></div>
+                <p class="progress-text">Converting...</p>
+                <p class="progress-subtext" id="progress-subtext"></p>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast" style="display:none;">
+            <span id="toast-message"></span>
+        </div>
+    </div>
+
+    <script src="src/app.js"></script>
+</body>
+</html>
