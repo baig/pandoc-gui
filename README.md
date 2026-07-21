@@ -2,7 +2,7 @@
 
 A modern, user-friendly desktop application for [Pandoc](https://pandoc.org/) document conversion, built with **Tauri 2.0** and vanilla JavaScript.
 
-![Pandoc GUI Screenshot](screenshot.png)
+<img width="1491" height="1033" alt="image" src="https://github.com/user-attachments/assets/fe002c94-ada8-4291-8666-9844e9c7175f" />
 
 ## Features
 
